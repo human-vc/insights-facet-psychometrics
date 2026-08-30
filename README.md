@@ -37,7 +37,7 @@ fires.
 
 `analyze.py` verifies the reconstruction before modelling anything: reconstructed
 tables are symmetric across all 120 pairs (`joint(A,B) == joint(B,A)ᵀ`, worst
-disagreement 0.000%). It writes `fig_scree.tex`; `figure.tex` compiles standalone.
+disagreement 0.000%). It writes `fig_scree.tex`. `build_figure.py` compiles `figure.tex` and flattens the result onto white.
 
 ## Limitations
 
