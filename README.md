@@ -8,7 +8,11 @@ levels. Treating each facet as a test item and each conversation as a respondent
 those pairwise tables are sufficient for limited-information factor estimation.
 No conversation-level data is needed.
 
-![Scree plot against parallel analysis](figure.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figure-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="figure-light.png">
+  <img alt="Scree plot of the polychoric eigenvalues against the 95th percentile of random data; the observed curve crosses the threshold at factor three." src="figure-light.png">
+</picture>
 
 ## Findings
 
@@ -37,7 +41,7 @@ fires.
 
 `analyze.py` verifies the reconstruction before modelling anything: reconstructed
 tables are symmetric across all 120 pairs (`joint(A,B) == joint(B,A)ᵀ`, worst
-disagreement 0.000%). It writes `fig_scree.tex`. `build_figure.py` compiles `figure.tex` and rasterises it at 400 dpi onto white.
+disagreement 0.000%). It writes `fig_scree.tex`. `build_figure.py` writes `figure-light.tex` and `figure-dark.tex`, compiles both, and rasterises each at 400 dpi.
 
 ## Limitations
 
@@ -45,7 +49,8 @@ Correlations are two-step polychoric estimates from bivariate margins, not full
 information maximum likelihood. Because pairs sit on different bases, the matrix is
 not a single-sample correlation matrix, which drives the second finding and
 qualifies the rest. The log scale on the figure is deliberate; on a linear axis the
-first eigenvalue hides the crossing. Results describe one released dataset from a
+first eigenvalue hides the crossing. The dark variant uses the lighter Okabe-Ito
+pair, since the paper's blue falls to 3.65:1 against GitHub's dark canvas. Results describe one released dataset from a
 fixed April–May 2026 window and do not generalise to Claude traffic.
 
 Source data released by Anthropic under CC BY 4.0. Code MIT.

@@ -3,7 +3,8 @@ __pycache__/
 *.npy
 *.pdf
 *.png
-!figure.png
+!figure-light.png
+!figure-dark.png
 *.aux
 *.log
 data/
