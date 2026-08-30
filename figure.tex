@@ -1,0 +1,33 @@
+\documentclass[11pt,border=6pt]{standalone}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cNYC}{HTML}{0072B2}
+\definecolor{cSF}{HTML}{D55E00}
+\pgfplotsset{
+  causalre/.style={
+    axis lines*=left,
+    tick align=outside, tick pos=left,
+    label style={font=\small},
+    tick label style={font=\scriptsize},
+    legend style={font=\scriptsize, draw=none, fill=none, row sep=1pt},
+    every axis plot/.append style={thick},
+  },
+  causalre wide/.style={ causalre, width=11cm, height=4.6cm },
+}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[causalre wide,
+    xmin=0.5, xmax=8.5, xtick={1,2,3,4,5,6,7,8}, xlabel={factor},
+    ymode=log, ymin=0.25, ymax=14, ytick={0.25,0.5,1,2,4,8},
+    yticklabels={0.25,0.5,1,2,4,8}, ylabel={eigenvalue},
+    legend style={at={(0.5,-0.34)}, anchor=north}, legend columns=2]
+    \addplot[cNYC, line width=1.0pt, mark=*, mark size=1.4pt]
+      coordinates {(1,10.455) (2,1.697) (3,1.061) (4,0.942) (5,0.684) (6,0.429) (7,0.344) (8,0.302)};
+    \addlegendentry{observed}
+    \addplot[cSF, dashed, line width=1.0pt, mark=square*, mark size=1.4pt]
+      coordinates {(1,1.130) (2,1.102) (3,1.083) (4,1.067) (5,1.053) (6,1.040) (7,1.027) (8,1.016)};
+    \addlegendentry{95th percentile of random data}
+  \end{axis}
+\end{tikzpicture}
+\end{document}
