@@ -49,8 +49,7 @@ Correlations are two-step polychoric estimates from bivariate margins, not full
 information maximum likelihood. Because pairs sit on different bases, the matrix is
 not a single-sample correlation matrix, which drives the second finding and
 qualifies the rest. The log scale on the figure is deliberate; on a linear axis the
-first eigenvalue hides the crossing. The dark variant uses the lighter Okabe-Ito
-pair, since the paper's blue falls to 3.65:1 against GitHub's dark canvas. Results describe one released dataset from a
+first eigenvalue hides the crossing. Results describe one released dataset from a
 fixed April–May 2026 window and do not generalise to Claude traffic.
 
 Source data released by Anthropic under CC BY 4.0. Code MIT.
